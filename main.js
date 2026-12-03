@@ -2,8 +2,8 @@
   'use strict';
 
   /* ---- Ayarlar ---- */
-  const WA_NUMBER = '905394990881';          // WhatsApp sipariş hattı (ülke kodu ile, boşluksuz)
-  const FOUNDED = 2011;                       // 2011 ilk yıl sayılır → 2026 = 16. yıl
+  const FOUNDED = 2011;                 // 2011 ilk yıl sayılır → 2026 = 16. yıl
+  const PRICE_DATE = '26.11.2026';      // Menü fiyatlarının son güncelleme tarihi (fiyat değişince bunu da güncelle)
   const LANGS = ['tr', 'en', 'ar'];
 
   const root = document.documentElement;
@@ -12,11 +12,11 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
-  // Netlify ücretsiz planı sağ alta "Powered by Netlify" etiketi ekliyor; mobil düğmeler onun üstüne çıksın
+  // Netlify ücretsiz planı sağ alta "Powered by Netlify" etiketi ekliyor; mobil çubuk onun üstüne çıksın
   if (/\.netlify\.app$/.test(location.hostname)) root.classList.add('on-netlify');
 
-  document.querySelectorAll('.yil').forEach(el => { el.textContent = String(yil); });
-  document.querySelectorAll('.this-year').forEach(el => { el.textContent = String(new Date().getFullYear()); });
+  $$('.yil').forEach(el => { el.textContent = String(yil); });
+  $$('.this-year').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
   /* =========================================================
      DİL (TR / EN / AR)
@@ -37,7 +37,7 @@
 
   let lang = LANGS.includes(root.lang) ? root.lang : 'tr';
   const dict = () => (lang === 'tr' ? TR : Object.assign({}, TR, I18N[lang] || {}));
-  const t = (k) => String(dict()[k] ?? TR[k] ?? k).replace('{yil}', yil);
+  const t = (k) => String(dict()[k] ?? TR[k] ?? k).replace('{yil}', yil).replace('{tarih}', PRICE_DATE);
 
   function applyLang(next) {
     lang = LANGS.includes(next) ? next : 'tr';
@@ -56,7 +56,6 @@
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     try { localStorage.setItem('lou-lang', lang); } catch (e) {}
     updateSpinLabel();
-    renderCart();
   }
 
   $$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
@@ -70,21 +69,10 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* =========================================================
-     WHATSAPP BAĞLANTILARI
-     ========================================================= */
-  const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-  const WA_HELLO = "Merhaba, Lezzetçi Orhan Usta'dan sipariş vermek istiyorum.";
-  $$('[data-wa]').forEach(a => { a.href = waLink(WA_HELLO); });
-
-  /* =========================================================
      KAYAN ŞERİT — kesintisiz döngü için içeriği bir kez kopyala
      ========================================================= */
   const track = $('.marquee-track');
-  if (track) {
-    const g = $('.marquee-group', track);
-    const copy = g.cloneNode(true);
-    track.appendChild(copy);
-  }
+  if (track) track.appendChild($('.marquee-group', track).cloneNode(true));
 
   /* =========================================================
      DÖNEN DÖNER
@@ -94,8 +82,8 @@
   const body = $('.spit-body');
   const spit = $('.spit');
   const spinBtn = $('.spin-toggle');
-  const TEX_W = 210, TEX_H = 840;            // doner-doku.webp boyutu
-  const SECONDS_PER_TURN = 22;               // bir tam tur süresi
+  const TEX_W = 210, TEX_H = 840;       // doner-doku.webp boyutu
+  const SECONDS_PER_TURN = 22;          // bir tam tur süresi
   let spin = null;
   let paused = reduceMotion;
   let rateRaf = 0;
@@ -104,9 +92,8 @@
     if (!body || typeof body.animate !== 'function') return;
     const h = body.clientHeight, w = body.clientWidth;
     if (!h || !w) return;
-    const tile = TEX_W * h / TEX_H;           // ekrandaki doku genişliği
-    const circumference = Math.PI * w;        // bir tur ≈ çevre
-    const msPerTile = (tile / circumference) * SECONDS_PER_TURN * 1000;
+    const tile = TEX_W * h / TEX_H;
+    const msPerTile = (tile / (Math.PI * w)) * SECONDS_PER_TURN * 1000;
     const keep = spin ? spin.playbackRate : 1;
     if (spin) spin.cancel();
     spin = body.animate(
@@ -160,112 +147,8 @@
     cards.forEach(card => { card.hidden = !(f === 'all' || card.dataset.cat === f); });
   }));
 
-  /* =========================================================
-     SEPET → WHATSAPP
-     ========================================================= */
-  const KEY = { 'ayran-k': 'item_ayrank', 'ayran-b': 'item_ayranb' };
-  const catalog = {};
-  cards.forEach(card => {
-    const id = card.dataset.id;
-    const price = card.dataset.price ? Number(card.dataset.price) : null;
-    catalog[id] = { key: KEY[id] || `item_${id}`, price };
-  });
-
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem('lou-cart') || '{}') || {}; } catch (e) { cart = {}; }
-  Object.keys(cart).forEach(id => { if (!catalog[id] || !(cart[id] > 0)) delete cart[id]; });
-
-  const fab = $('.cart-fab');
-  const dlg = $('.cart');
-  const list = $('.cart-list');
-  const empty = $('.cart-empty');
-  const sum = $('.cart-sum');
-  const send = $('.cart-send');
-  const branchSel = $('.cart-branch-select');
-  const toast = $('.toast');
-  const fmt = (n) => `${n} ₺`;
-
-  function save() { try { localStorage.setItem('lou-cart', JSON.stringify(cart)); } catch (e) {} }
-
-  function message() {
-    const lines = ["Merhaba, Lezzetçi Orhan Usta'dan sipariş vermek istiyorum.", `Şube: ${branchSel ? branchSel.value : ''}`, ''];
-    let total = 0, hasAsk = false;
-    Object.entries(cart).forEach(([id, q]) => {
-      const it = catalog[id];
-      const name = TR[it.key] || id;
-      if (it.price != null) { total += it.price * q; lines.push(`${q} x ${name} (${fmt(it.price * q)})`); }
-      else { hasAsk = true; lines.push(`${q} x ${name} (fiyatını sormak istiyorum)`); }
-    });
-    lines.push('', `Toplam: ${fmt(total)}${hasAsk ? ' + fiyatı sorulacak ürünler' : ''}`);
-    return lines.join('\n');
-  }
-
-  function renderCart() {
-    if (!list) return;
-    const ids = Object.keys(cart);
-    const count = ids.reduce((a, id) => a + cart[id], 0);
-    let total = 0;
-    list.innerHTML = '';
-    ids.forEach(id => {
-      const it = catalog[id], q = cart[id];
-      if (it.price != null) total += it.price * q;
-      const li = document.createElement('li');
-      li.className = 'cart-item';
-      li.innerHTML = `
-        <span class="cart-item-name"></span>
-        <span class="cart-item-price"></span>
-        <span class="qty">
-          <button type="button" data-q="-1"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button>
-          <output></output>
-          <button type="button" data-q="1"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
-        </span>`;
-      $('.cart-item-name', li).textContent = t(it.key);
-      $('.cart-item-price', li).textContent = it.price != null ? fmt(it.price * q) : t('askPrice');
-      $('output', li).textContent = String(q);
-      const [dec, inc] = $$('button', li);
-      dec.setAttribute('aria-label', `${t('dec')}: ${t(it.key)}`);
-      inc.setAttribute('aria-label', `${t('inc')}: ${t(it.key)}`);
-      dec.addEventListener('click', () => change(id, -1));
-      inc.addEventListener('click', () => change(id, 1));
-      list.appendChild(li);
-    });
-    empty.hidden = ids.length > 0;
-    sum.textContent = fmt(total);
-    $('.cart-count', fab).textContent = String(count);
-    fab.hidden = count === 0;
-    if (ids.length) { send.href = waLink(message()); send.removeAttribute('aria-disabled'); }
-    else { send.href = waLink(WA_HELLO); send.setAttribute('aria-disabled', 'true'); }
-  }
-
-  function change(id, d) {
-    cart[id] = (cart[id] || 0) + d;
-    if (cart[id] <= 0) delete cart[id];
-    save(); renderCart();
-    if (!Object.keys(cart).length && dlg.open) dlg.close();
-  }
-
-  let toastT;
-  function showToast(text) {
-    toast.textContent = text;
-    toast.classList.add('show');
-    clearTimeout(toastT);
-    toastT = setTimeout(() => toast.classList.remove('show'), 1800);
-  }
-
-  $$('[data-add]').forEach(btn => btn.addEventListener('click', () => {
-    const id = btn.dataset.add;
-    if (!catalog[id]) return;
-    change(id, 1);
-    showToast(`${t('added')}: ${t(catalog[id].key)}`);
-    fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump');
-  }));
-
-  if (fab && dlg) {
-    fab.addEventListener('click', () => dlg.showModal());
-    $('.cart-close', dlg).addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    branchSel && branchSel.addEventListener('change', renderCart);
-  }
+  /* Eski sürümden kalan sepet kaydını temizle */
+  try { localStorage.removeItem('lou-cart'); } catch (e) {}
 
   /* =========================================================
      KAYDIRINCA BELİREN BÖLÜMLER

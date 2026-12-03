@@ -4,13 +4,14 @@
 window.LOU_I18N = {
   tr: {
     f2t: '{yil} yıllık usta eli',
+    menuNote: 'Son güncelleme: {tarih}. Fiyatı yazmayan ürünleri şubelerimizden sorabilirsiniz.',
     spinPause: 'Dönmeyi durdur',
     spinPlay: 'Döndür',
     added: 'Sepete eklendi',
     dec: 'Azalt',
     inc: 'Artır',
     metaTitle: "Lezzetçi Orhan Usta | Odun ateşinde döner, Bursa",
-    metaDesc: "Lezzetçi Orhan Usta: Bursa Çiftehavuzlar ve Dikkaldırım'da odun ateşinde tavuk döner ve yaprak et döner. 2011'den beri. Menü, fiyatlar, şubeler ve WhatsApp sipariş."
+    metaDesc: "Lezzetçi Orhan Usta: Bursa Çiftehavuzlar ve Dikkaldırım'da odun ateşinde tavuk döner ve yaprak et döner. 2011'den beri. Menü, fiyatlar, şubeler ve yol tarifi."
   },
 
   en: {
@@ -48,7 +49,7 @@ window.LOU_I18N = {
     man4: 'to the brim.',
     storyText: 'Our döner cooks over a wood fire. The smoke works into the meat, the outside crisps up and the inside stays juicy. Next to our much-loved chicken döner, we now serve thin-sliced meat döner too.',
     stat1: 'Years at the same fire',
-    stat2: 'Google rating, 131 reviews',
+    stat2: 'Days a week: Monday to Saturday',
     stat3: 'Locations: Çiftehavuzlar and Dikkaldırım',
     menuEyebrow: 'Menu',
     menuTitle: 'From the fire to your plate.',
@@ -87,7 +88,8 @@ window.LOU_I18N = {
     addGazoz: 'Add gazoz to order',
     addKola: 'Add bottled cola to order',
     addSu: 'Add water to order',
-    menuNote: 'Prices may change. You can ask for the price of items without one when you order.',
+    menuVat: 'All prices are in Turkish lira and include VAT.',
+    menuNote: 'Last updated: {tarih}. Please ask at our branches for items without a listed price.',
     processAlt: 'Our usta at the döner with a knife and spatula',
     processEyebrow: 'How we cook',
     processTitle: 'Four steps from fire to bread.',
@@ -109,7 +111,10 @@ window.LOU_I18N = {
     f3t: 'Generously filled',
     f3d: '100 g of chicken döner in a wrap, 140 g in a full loaf.',
     revEyebrow: 'Our guests',
-    revTitle: 'What they say',
+    revTitle: 'Our reviews are on Google.',
+    revText: 'Read all reviews and ratings from our guests on our branch pages on Google Maps.',
+    revMain: 'Main branch reviews',
+    revSub: 'Dikkaldırım branch reviews',
     revCount: '131 reviews on Google',
     r1: 'I came from Istanbul just to eat this döner and it was worth it. Very tasty, old-style döner.',
     r2: 'You can really tell the döner is cooked over a wood fire. The lavash wrap was delicious.',
@@ -126,8 +131,14 @@ window.LOU_I18N = {
     directions: 'Directions',
     call: 'Call',
     mosque: 'next to Mihraplı Mosque',
-    contactTag: 'Order line',
-    contactNote: 'Call us or write on WhatsApp. Both locations are closed on Sundays.',
+    contactTag: 'Contact',
+    contactNote: 'We do not offer delivery; come and see us at our branches. Both branches are closed on Sundays.',
+    ctaCall: 'Call now',
+    ctaBranches: 'Our locations',
+    ctaVisit: 'Visit our branches',
+    mobileCall: 'Call now',
+    mobileDir: 'Directions',
+    quickLabel: 'Quick actions',
     ctaWaLine: 'WhatsApp order line',
     footerLine: 'Wood-fired döner in Bursa since 2011.',
     cartOpen: 'Order',
@@ -145,7 +156,7 @@ window.LOU_I18N = {
     dec: 'Decrease',
     inc: 'Increase',
     metaTitle: 'Lezzetçi Orhan Usta | Wood-fired döner in Bursa',
-    metaDesc: 'Lezzetçi Orhan Usta: wood-fired chicken döner and sliced meat döner in Çiftehavuzlar and Dikkaldırım, Bursa. Since 2011. Menu, prices, locations and WhatsApp orders.'
+    metaDesc: 'Lezzetçi Orhan Usta: wood-fired chicken döner and sliced meat döner in Çiftehavuzlar and Dikkaldırım, Bursa. Since 2011. Menu, prices, locations and directions.'
   },
 
   ar: {
@@ -183,7 +194,7 @@ window.LOU_I18N = {
     man4: 'بسخاء.',
     storyText: 'يُطهى الدونر لدينا على نار الحطب. يتغلغل الدخان في اللحم، فيصبح مقرمشاً من الخارج وطرياً من الداخل. وإلى جانب دونر الدجاج المحبوب، نقدّم الآن دونر اللحم الشرائح أيضاً.',
     stat1: 'سنة أمام النار نفسها',
-    stat2: 'تقييم Google، 131 مراجعة',
+    stat2: 'أيام في الأسبوع: من الإثنين إلى السبت',
     stat3: 'فرعان: تشيفته هافوزلار وديكّالديريم',
     menuEyebrow: 'القائمة',
     menuTitle: 'من النار إلى طبقك.',
@@ -222,7 +233,8 @@ window.LOU_I18N = {
     addGazoz: 'أضف غازوز إلى الطلب',
     addKola: 'أضف كولا إلى الطلب',
     addSu: 'أضف ماء إلى الطلب',
-    menuNote: 'قد تتغير الأسعار. يمكنك السؤال عن سعر المنتجات غير المسعّرة عند الطلب.',
+    menuVat: 'جميع الأسعار بالليرة التركية وتشمل ضريبة القيمة المضافة.',
+    menuNote: 'آخر تحديث: {tarih}. يمكنكم السؤال في فروعنا عن المنتجات غير المسعّرة.',
     processAlt: 'المعلّم أمام الدونر بيده سكين وملعقة',
     processEyebrow: 'طريقة التحضير',
     processTitle: 'أربع خطوات من النار إلى الخبز.',
@@ -244,7 +256,10 @@ window.LOU_I18N = {
     f3t: 'حشوة وفيرة',
     f3d: '100 غرام دونر دجاج في الدوروم، و140 غراماً في الخبزة الكاملة.',
     revEyebrow: 'ضيوفنا',
-    revTitle: 'ماذا يقولون؟',
+    revTitle: 'تقييماتنا على Google.',
+    revText: 'يمكنكم قراءة جميع تعليقات وتقييمات ضيوفنا على صفحات فروعنا في خرائط Google.',
+    revMain: 'تقييمات الفرع الرئيسي',
+    revSub: 'تقييمات فرع ديكّالديريم',
     revCount: '131 مراجعة على Google',
     r1: 'جئت من إسطنبول خصيصاً لتناول هذا الدونر وكان يستحق. لذيذ جداً، دونر على الطريقة القديمة.',
     r2: 'يظهر فعلاً أن الدونر مطهو على نار الحطب. دوروم اللافاش كان لذيذاً جداً.',
@@ -261,8 +276,14 @@ window.LOU_I18N = {
     directions: 'الاتجاهات',
     call: 'اتصل',
     mosque: 'بجانب جامع محرابلي',
-    contactTag: 'خط الطلبات',
-    contactNote: 'اتصل بنا أو راسلنا عبر واتساب. الفرعان مغلقان يوم الأحد.',
+    contactTag: 'التواصل',
+    contactNote: 'لا تتوفر لدينا خدمة التوصيل؛ ننتظركم في فروعنا. الفرعان مغلقان يوم الأحد.',
+    ctaCall: 'اتصل الآن',
+    ctaBranches: 'فروعنا',
+    ctaVisit: 'زوروا فروعنا',
+    mobileCall: 'اتصل الآن',
+    mobileDir: 'الاتجاهات',
+    quickLabel: 'إجراءات سريعة',
     ctaWaLine: 'خط الطلبات عبر واتساب',
     footerLine: 'دونر على نار الحطب في بورصة منذ 2011.',
     cartOpen: 'الطلب',
@@ -280,6 +301,6 @@ window.LOU_I18N = {
     dec: 'إنقاص',
     inc: 'زيادة',
     metaTitle: 'Lezzetçi Orhan Usta | دونر على نار الحطب في بورصة',
-    metaDesc: 'Lezzetçi Orhan Usta: دونر الدجاج ودونر اللحم الشرائح على نار الحطب في بورصة. منذ 2011. القائمة والأسعار والفروع والطلب عبر واتساب.'
+    metaDesc: 'Lezzetçi Orhan Usta: دونر الدجاج ودونر اللحم الشرائح على نار الحطب في بورصة. منذ 2011. القائمة والأسعار والفروع والاتجاهات.'
   }
 };
